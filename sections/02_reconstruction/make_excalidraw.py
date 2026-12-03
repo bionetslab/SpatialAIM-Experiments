@@ -72,10 +72,11 @@ LEG_GAP = 30          # key baseline to the letter line of row (a) below it
 # One heading per row. The three heat maps say what they measure on their own
 # colour bars, so the row only has to say what the comparison is.
 HEADINGS = {
-    "delta_spot": "Reconstruction and granularity, comparing SpatialAIM and given annotations",
+    "delta_spot": "Reconstruction results and number of used cell states, SpatialAIM default mapping "
+                  "and author provided annotations",
     "mappers_cell": "Comparing mappers, per cell",
     "mappers_gene": "Mappers, per gene",
-    "runtime_vs_annotation": "Runtime full pipeline",
+    "runtime_vs_annotation": "Total runtime",
     "tradeoff_kidney_nearest_centroid": "Kidney · Nearest centroid",
     "tradeoff_kidney_dot": "Kidney · DOT",
     "tradeoff_ssp_nearest_centroid": "SSp · Nearest centroid",

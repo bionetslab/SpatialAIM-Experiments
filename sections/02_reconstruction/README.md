@@ -19,7 +19,12 @@ a paired comparison *within* a reference, aggregated per reference.
 ```bash
 python sections/02_reconstruction/panels.py          # four panels + panels.json
 python sections/02_reconstruction/make_excalidraw.py # create excalidraw
+python sections/02_reconstruction/text_numbers.py    # every number quoted in the Results 2.2 text
 ```
+
+`text_numbers.py` prints the reconstruction, granularity, linkage and mapper numbers of
+`02-reconstruction.tex` from the same pairing as the panels (named so, not `numbers.py`, which
+would shadow the standard library module).
 
 It reads `Data/02_Results/experiment1/summary/best_per_run.csv`, pulled from the cluster
 (`experiment1/README.md`, step 6). `SPATIALAIM_EXP1` points at another pulled

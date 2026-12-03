@@ -13,7 +13,7 @@ An optional top row, then two rows of three, one row per criterion:
                                         annotation, one bar per metric, for this mapper
                                         (the top row, next to the kidney example of
                                         04_kidney_example/; only drawn for nearest centroid)
-    e  sketch_spatial                   what spatial organisation means, on a toy tissue patch
+    e  sketch_spatial                   what spatial organization means, on a toy tissue patch
     f  plaus_spatial_assort_celltype    SpatialAIM against the annotation, spatial assortativity
                                         per cell type (mean)
     g  plaus_spatial_assort_global      the same, global spatial assortativity
@@ -98,12 +98,12 @@ BAR_SIZE = (1.96, 0.82)   # as wide as the wins panel, under which it sits
 # maps of a 1150 x 812 px section). The bars are horizontal, so the metric names
 # read left of them as normal text; the foot holds the count axis and its title.
 WINS_HEIGHT = 2.3 * 812 / 1150
-WINS_LEFT, WINS_PLOT_W, WINS_RIGHT = 1.34, 0.50, 0.12   # room for "Spatial organisation"
-WINS_FOOT, WINS_TOP = 0.36, 0.08
+WINS_LEFT, WINS_PLOT_W, WINS_RIGHT = 1.34, 0.50, 0.12   # room for "Spatial organization"
+WINS_FOOT, WINS_TOP = 0.08, 0.36   # the title sits on top, away from the colour bar placed below
 WINS_NUMBER_SIZE = 13  # pt, the "9/10" per metric
 WINS_LABELS = {
-    "spatial_assort_celltype": "Spatial organisation\nper cell state",
-    "spatial_assort_global": "Spatial organisation\nglobal",
+    "spatial_assort_celltype": "Spatial organization\nper cell state",
+    "spatial_assort_global": "Spatial organization\nglobal",
     "modularity_st_expression": "Modularity\nin spatial data",
     "modularity_shared": "Modularity\nin reference",
 }
@@ -254,10 +254,11 @@ def panel_wins(counts: dict[str, pd.DataFrame], mapper: str) -> None:
     ax.set_ylim(len(metrics) - 0.4, -0.6)      # first metric on top, as in the rows below
     ax.set_xlim(0, 1)
     ax.set_xticks([])
-    # centred on the whole image, not the plotting box: the box is narrower than
-    # the title, the empty corner under the metric names is not
-    fig.text(0.5, 0.02 / h, "References where\nSpatialAIM is better",
-             ha="center", va="bottom", linespacing=1.05,
+    # right-aligned with the counts ("9/10" ends at the plotting box's right
+    # edge). On top, so it reads as the heading of the counts and not of the
+    # colour bar that the drawing places right below this panel.
+    fig.text((WINS_LEFT + WINS_PLOT_W) / w, 1 - 0.07 / h, "References where\nSpatialAIM is better",
+             ha="right", va="top", multialignment="right", linespacing=1.05,
              fontsize=mpl.rcParams["axes.labelsize"])
     ax.tick_params(axis="y", length=0, pad=3)
     bare(ax)

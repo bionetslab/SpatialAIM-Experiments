@@ -386,10 +386,11 @@ def panel_whole_runs(cost: pd.DataFrame) -> None:
     ax.legend(handles=[mpl.patches.Patch(facecolor=grey, alpha=0.5, edgecolor=grey,
                                          label="SpatialAIM"),
                        mpl.patches.Patch(facecolor="white", edgecolor=grey,
-                                         label="Annotation")],
+                                         label="Mapping annotation")],
               loc="upper left", frameon=False, fontsize=6.5, handlelength=0.9,
               handleheight=0.7, borderaxespad=0.1, labelspacing=0.2, handletextpad=0.3)
     log_ticks(ax)
+    ax.set_ylim(top=8000)  # legend headroom above the outliers; below 10^4 so no wider tick label
     panels.save(fig, "runtime_vs_annotation")
 
 

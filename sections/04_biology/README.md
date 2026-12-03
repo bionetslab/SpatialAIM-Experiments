@@ -4,7 +4,7 @@ All data comes from `experiment1/`, reduced to one tidy table by `spatialaim_exp
 
 | Row | Criterion | Measures |
 |---|---|---|
-| a | spatial organisation | spatial assortativity per cell type (mean), global spatial assortativity |
+| a | spatial organization | spatial assortativity per cell type (mean), global spatial assortativity |
 | b | transcriptional coherence | modularity over the slice's spots, modularity over the reference's cells |
 
 Chance is 0 for all four by construction: the spatial pair are Newman's
@@ -33,6 +33,10 @@ python sections/04_biology/make_excalidraw.py --mapper wann    # create excalidr
 python sections/04_biology/panels.py --all-mappers              # the same, aggregated over all five
 python sections/04_biology/make_excalidraw.py --all-mappers
 ```
+
+`python sections/04_biology/text_numbers.py [--mapper wann]` prints every number quoted in
+the Results 2.4 text (per-reference means, win counts, pairs above chance), from the same
+pairing as the panels; default mapper nearest centroid, as figure 4.
 
 For nearest centroid, run the kidney example first (`04_kidney_example/01_run_mappings.py`,
 then `02_panels.py`); `make_excalidraw.py` stops with a hint if its maps are missing.
