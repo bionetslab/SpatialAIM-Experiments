@@ -258,7 +258,7 @@ def main() -> None:
     if with_top:
         path = paths.figure_dir(FIGURE, mapper) / "kidney_example" / "panels.json"
         if not path.exists():
-            raise SystemExit(f"{path} missing - run 04_kidney_example/ first (its README)")
+            raise SystemExit(f"{path} missing - run 04_kidney_example/ first (sections/README.md)")
         kidney = {**json.loads(path.read_text(encoding="utf-8")), "folder": path.parent}
     build(manifest, kidney)
     drawing.check()

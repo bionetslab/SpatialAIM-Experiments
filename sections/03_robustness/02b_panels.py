@@ -31,7 +31,7 @@
 # paper; panels.json records what was written, so 02c_make_excalidraw.py can place
 # each image at its true size.
 #
-# Run from spatialaim_env (see the section README).
+# Run from spatialaim_env (see sections/README.md).
 
 import argparse
 import json

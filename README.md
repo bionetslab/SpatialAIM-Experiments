@@ -22,7 +22,7 @@ sections/               one folder per results section of the paper, each holdin
 src/spatialaim_experiments/    the helpers every section shares (installed, see below)
 ```
 
-Each section has its own README with the order its scripts run in and what each one writes.
+`sections/README.md` gives the order each section's scripts run in.
 
 ## Working directories
 
