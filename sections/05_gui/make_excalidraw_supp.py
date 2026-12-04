@@ -1,9 +1,11 @@
 # Assemble the supplementary figures of the GUI use case (Results 2.5) as
 # Excalidraw drawings, with figure 5's primitives (make_excalidraw.py):
 #
-#   S10  the macrophage substates: the paper's markers (dotplot) and the Visium HD
-#       check (registration, SPP1+ / SELENOP+ bins over cell types 2 / 3; the
-#       per-bin counts and p-values go to the caption) -- panels from panels_s10.py
+#   S10  the macrophage substates: the paper's markers (dotplot), the cell area of
+#       cell states 2 vs 3 (panels.py, figure_5/panels/; moved out of figure 5, since
+#       mixed segmentation methods make it a caveat) and the Visium HD check
+#       (registration, SPP1+ / SELENOP+ bins over cell types 2 / 3; the per-bin
+#       counts and p-values go to the caption) -- the rest from panels_s10.py
 #       (figure_S10/panels/)
 #   S7  choosing K in the GUI: the Choose K card and its trade-offs modal
 #   S8  inspecting a result: report cards, cell-type modal (shape features),
@@ -32,6 +34,7 @@ from make_excalidraw import GAP, PAD, SPAN, aspect, label, next_top, shot
 logger = logging.getLogger(__name__)
 
 S10 = paths.panel_dir("S10")
+AREA = paths.panel_dir("5")   # panels.py writes the cell-area plot there
 S7 = paths.figure_dir("S7") / "screenshots"
 S8 = paths.figure_dir("S8") / "screenshots"
 S9 = paths.panel_dir("S9")
@@ -53,9 +56,13 @@ def row(m: dict, top: float, items, folder, frame: bool, h: float | None = None)
 
 def figure_s10(m: dict) -> float:
     top = PAD + fx.LETTER_DROP
-    # the dotplot alone, at about 0.57 of the width (its print size, not stretched)
+    # the dotplot at about 0.57 of the width (its print size, not stretched), the
+    # cell-area plot beside it at the same height
     h = row(m, top, [("dotplot", "Oliveira et al.'s macrophage markers, cell states 2 and 3")],
             S10, False, h=0.57 * SPAN / aspect("dotplot", S10))
+    x = SPAN - h * aspect("area", AREA) + PAD
+    label("Cell area", x, top)
+    shot(m, "area", x, top, height=h, folder=AREA, frame=False)
     top = next_top(top + h)
     h = row(m, top, [("registration", "Visium HD registered onto Xenium"),
                      ("bins_spp1", "SPP1+ bins and cell state 2"),

@@ -4,14 +4,14 @@
 #   a  the GUI's Explore page at K = 10, numbered callouts
 #   b  Oliveira et al. vs SpatialAIM, two vertical lanes
 #   c  the cell-type modal's reference-UMAP maps of SPP1 and STAB1
-#   d  cell area of cell types 2 vs 3 (panels.py, from the GUI's shape-features card)
-#   e  K = 10, K = 16 and the static Level1 annotation as identical pairs
+#   d  K = 10, K = 16 and the static Level1 annotation as identical pairs
 #      (K slider, reference UMAP, Xenium mapping) in one row
 #
 # Images are GUI screenshots from screenshots.py (figure_5/screenshots/) plus the
-# area plot, both from panels.py (figure_5/panels/); the numbers quoted come from
-# figure_5/panels/panels.json. Letters, headings, callouts and the schematic are
-# drawn here.
+# marker maps from panels.py (figure_5/panels/); the numbers quoted come from
+# figure_5/panels/panels.json. panels.py's cell-area plot (also in figure_5/panels/)
+# moved to S10 (make_excalidraw_supp.py): mixed segmentation methods make it a
+# caveat, not a headline. Letters, headings, callouts and the schematic are drawn here.
 #
 #   python make_excalidraw.py            -> figure_5.excalidraw.md
 
@@ -29,7 +29,6 @@ FIGURE = "5"
 PANELS = paths.panel_dir(FIGURE)
 OUT = paths.drawing(FIGURE)
 SHOTS = PANELS.parent / "screenshots"
-AREA_DIR = PANELS   # panels.py's cell-area plot
 
 PAD = 14
 GAP = 40
@@ -182,13 +181,6 @@ def markers(m: dict, x: float, top: float, h: float, sub: float = 40, gap: float
     return cx - gap - x, h
 
 
-def area(m: dict, x: float, top: float, h: float, sub: float = 40):
-    """Cell area of cell states 2 vs 3 at K = 10, its plot aligned with the marker maps."""
-    label("Cell area", x, top)
-    text("Cell states 2 vs 3", x, top, size=FS_NOTE)
-    return shot(m, "area", x, top + sub, height=h - sub, folder=AREA_DIR, frame=False)
-
-
 PAIRS = (("kslider_k10", "umap_k10", "spatial_k10", "K = 10 (best overall)"),
          ("kslider_k16", "umap_k16", "spatial_k16", "K = 16 (Pareto-optimal)"),
          (None, "umap_level1", "spatial_level1", "Level1 annotation (static)"))
@@ -224,20 +216,17 @@ def stepping(m: dict, x: float, top: float, w: float):
 # --------------------------------------------------------------------------
 
 def layout(m: dict) -> float:
-    """GUI; routes beside the marker maps and the cell area; stepping. Returns
-    the canvas height."""
+    """GUI; routes beside the marker maps; stepping. Returns the canvas height."""
     top = PAD + LETTER_DROP
     _, h = explore(m, PAD, top, SPAN)
     top = next_top(top + h)
     w_b, sub, gap = 600, 40, 20
-    # marker maps and area at one height, filling what the routes leave; the
-    # routes' boxes then fill that same height
+    # marker maps filling what the routes leave; the routes' boxes then fill
+    # that same height
     a_maps = sum(aspect(n, PANELS) for n, _ in MARKER_MAPS)
-    a_area = aspect("area", AREA_DIR)
-    hh = (SPAN - w_b - 2 * GAP - gap) / (a_maps + a_area) + sub
+    hh = (SPAN - w_b - GAP - gap) / a_maps + sub
     _, hb = routes(m, PAD, top, w_b, hh)
-    wm, hm = markers(m, PAD + w_b + GAP, top, h=hh, sub=sub, gap=gap)
-    area(m, PAD + w_b + GAP + wm + GAP, top, hh, sub=sub)
+    _, hm = markers(m, PAD + w_b + GAP, top, h=hh, sub=sub, gap=gap)
     top = next_top(top + max(hb, hm))
     _, h = stepping(m, PAD, top, SPAN)
     return top + h + PAD
